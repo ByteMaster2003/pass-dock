@@ -43,39 +43,43 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 20.0,
-          children: [
-            SizedBox(height: 5.0),
-            Row(
-              spacing: 10.0,
-              children: [
-                CustomSearchBar(),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => VaultItemPage(isNew: true),
+      body: Center(
+        child: Container(
+          margin: EdgeInsets.only(top: deviceWidth > 500 ? 50.0 : 0),
+          padding: const EdgeInsets.all(20.0),
+          width: deviceWidth > 500 ? 500 : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 20.0,
+            children: [
+              SizedBox(height: 5.0),
+              Row(
+                spacing: 10.0,
+                children: [
+                  CustomSearchBar(),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => VaultItemPage(isNew: true),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: deviceWidth > 500 ? 15 : 10,
                       ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 5,
-                      vertical: deviceWidth > 500 ? 15 : 10,
                     ),
-                  ),
 
-                  child: Icon(Icons.add, size: 30),
-                ),
-              ],
-            ),
-            ListVaultItems(),
-          ],
+                    child: Icon(Icons.add, size: 30),
+                  ),
+                ],
+              ),
+              ListVaultItems(),
+            ],
+          ),
         ),
       ),
     );

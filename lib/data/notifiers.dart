@@ -8,6 +8,9 @@ import 'package:pass_dock/utils/snack_bar.dart';
 
 // Data notifier
 class DataNotifier with ChangeNotifier {
+  bool _isAuthenticated = false;
+  bool get isAuthenticated => _isAuthenticated;
+
   List<VaultItem> _allItems = [];
   List<VaultItem> get vaultItems => _allItems;
 
@@ -86,6 +89,11 @@ class DataNotifier with ChangeNotifier {
       showErrorSnackBar(e.toString());
     }
 
+    notifyListeners();
+  }
+
+  set isAuthenticated(bool value) {
+    _isAuthenticated = value;
     notifyListeners();
   }
 

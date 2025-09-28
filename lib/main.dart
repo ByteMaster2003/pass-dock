@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pass_dock/services/auth_service.dart';
 import 'package:provider/provider.dart';
 
 import '../data/notifiers.dart';
@@ -11,6 +12,7 @@ void main() {
   runApp(
     ChangeNotifierProvider(create: (context) => DataNotifier(), child: MyApp()),
   );
+  AuthLockService();
 }
 
 class MyApp extends StatelessWidget {

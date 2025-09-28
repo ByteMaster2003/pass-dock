@@ -47,6 +47,7 @@ class _ListVaultItemsState extends State<ListVaultItems> {
                 final item = itemsToDisplay[index];
 
                 return Card(
+                  margin: EdgeInsets.symmetric(horizontal: 0, vertical: 4.0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10.0),
                   ),
