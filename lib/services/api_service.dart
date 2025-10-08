@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static String baseUrl = "http://localhost:8080/api";
+  static String baseUrl = "https://pass-dock.viveksahani.com/api";
 
   static Future<Map<String, dynamic>> post(
     String path,

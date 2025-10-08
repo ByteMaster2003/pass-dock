@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pass_dock/data/notifiers.dart';
 import 'package:pass_dock/widgets/logout.dart';
+import 'package:provider/provider.dart';
 
 import '../pages/vault_item.dart';
 import '../widgets/list_vault_items.dart';
@@ -14,6 +16,22 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  bool isRefreshing = false;
+  Future<void> _handleRefresh() async {
+    setState(() {
+      isRefreshing = true;
+    });
+    // 1. Access the Notifier instance using read<>
+    final notifier = context.read<DataNotifier>();
+
+    // 2. Call the async function and await its completion.
+    // The Future<void> return type satisfies the RefreshIndicator's requirement.
+    await notifier.fetchVaultData(context);
+    setState(() {
+      isRefreshing = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     double deviceWidth = MediaQuery.of(context).size.width;
@@ -21,8 +39,16 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Passwords"),
+        centerTitle: true,
         actionsPadding: EdgeInsets.only(right: 10.0),
-        actions: [ThemeIcon()],
+        actions: [
+          ThemeIcon(),
+          if (deviceWidth > 500 && !isRefreshing)
+            IconButton(
+              onPressed: () => _handleRefresh(),
+              icon: Icon(Icons.refresh),
+            ),
+        ],
       ),
       drawer: Drawer(
         child: SafeArea(
@@ -77,7 +103,11 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ],
               ),
-              ListVaultItems(),
+              if (isRefreshing)
+                Expanded(
+                  child: Column(children: [CircularProgressIndicator()]),
+                ),
+              if (!isRefreshing) ListVaultItems(),
             ],
           ),
         ),

@@ -61,30 +61,24 @@ class _AppLockScreenState extends State<AppLockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    double deviceWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       appBar: AppBar(
         actionsPadding: EdgeInsets.only(right: 10.0),
         actions: [ThemeIcon()],
       ),
       body: Center(
-        child: Container(
-          margin: EdgeInsets.only(top: deviceWidth > 500 ? 50.0 : 0),
-          padding: const EdgeInsets.all(20.0),
-          width: deviceWidth > 500 ? 500 : null,
-          child: Column(
-            spacing: 20.0,
-            children: [
-              Text('App is Locked', style: TextStyle(fontSize: 24)),
-              if (isAuthenticating) CircularProgressIndicator(),
-              if (!isAuthenticating)
-                ElevatedButton(
-                  onPressed: () => _authenticate(context),
-                  child: Text("Unlock"),
-                ),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 20.0,
+          children: [
+            Text('App is Locked', style: TextStyle(fontSize: 24)),
+            if (isAuthenticating) CircularProgressIndicator(),
+            if (!isAuthenticating)
+              ElevatedButton(
+                onPressed: () => _authenticate(context),
+                child: Text("Unlock"),
+              ),
+          ],
         ),
       ),
     );

@@ -129,13 +129,12 @@ class _VaultItemPageState extends State<VaultItemPage> {
         });
 
         if (response['success']) {
+          if (mounted) Navigator.pop(context);
+
           _showSnackBar(
             Text(response['message'] ?? "New Item Created Successfully"),
             Colors.green,
           );
-          setState(() {
-            _isNew = false;
-          });
         } else {
           _showSnackBar(
             Text(
